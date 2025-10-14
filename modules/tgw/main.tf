@@ -2,7 +2,7 @@
 # Transit Gateway
 ########################################
 resource "aws_ec2_transit_gateway" "this" {
-  description = "Hub-and-Spoke Transit Gateway"
+  description     = "Hub-and-Spoke Transit Gateway"
   amazon_side_asn = 64512
 
   tags = {

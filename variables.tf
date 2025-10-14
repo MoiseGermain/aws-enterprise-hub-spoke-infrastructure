@@ -1,72 +1,68 @@
-# Root-level variables
-variable "region" {
-  description = "AWS region to deploy resources in"
-  type        = string
-  default     = "us-east-1"
+# AWS Region
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
 }
 
-variable "project_name" {
-  description = "Project name used for resource naming"
-  type        = string
-  default     = "phase3-advanced-networking"
-}
-
-# -----------------
-# VPC (Hub + Spokes)
-# -----------------
-variable "hub_vpc_cidr" {
-  description = "CIDR block for the Hub VPC"
-  type        = string
-  default     = "10.0.0.0/16"
-}
-
-variable "spoke1_vpc_cidr" {
-  description = "CIDR block for Spoke 1 VPC"
-  type        = string
-  default     = "10.1.0.0/16"
-}
-
-variable "spoke2_vpc_cidr" {
-  description = "CIDR block for Spoke 2 VPC"
-  type        = string
-  default     = "10.2.0.0/16"
-}
-
-variable "azs" {
-  description = "List of availability zones"
+variable "availability_zones" {
   type        = list(string)
-  default     = ["us-east-1a", "us-east-1b", "us-east-1c"]
+  description = "List of availability zones to use for subnets"
 }
 
-# -----------------
+# VPCs
+variable "hub_cidr" { type = string }
+variable "spoke1_cidr" { type = string }
+variable "spoke2_cidr" { type = string }
+
 # ALB
-# -----------------
-variable "alb_name" {
-  description = "Name of the Application Load Balancer"
-  type        = string
-  default     = "phase3-alb"
-}
+variable "alb_certificate_arn" { type = string }
 
-variable "alb_internal" {
-  description = "Whether the ALB is internal or internet-facing"
-  type        = bool
-  default     = false
-}
-
-# -----------------
 # CloudFront
-# -----------------
-variable "cf_price_class" {
-  description = "Price class for CloudFront distribution"
-  type        = string
-  default     = "PriceClass_100"
+variable "cf_certificate_arn" {
+  type    = string
+  default = null
 }
 
-# -----------------
 # WAF
-# -----------------
+variable "waf_name" { type = string }
+variable "waf_scope" {
+  type    = string
+  default = "CLOUDFRONT"
+}
 variable "enable_waf" {
-  description = "Enable WAF protection"
-  type        = bool
-  default     = true
+  type    = bool
+  default = true
+}
+
+# Hub VPC subnets
+variable "hub_public_subnets" {
+  type = list(string)
+}
+
+variable "hub_private_subnets" {
+  type = list(string)
+}
+
+# Spoke 1 VPC subnets
+variable "spoke1_public_subnets" {
+  type = list(string)
+}
+
+variable "spoke1_private_subnets" {
+  type = list(string)
+}
+
+# Spoke 2 VPC subnets
+variable "spoke2_public_subnets" {
+  type = list(string)
+}
+
+variable "spoke2_private_subnets" {
+  type = list(string)
+}
+
+# Tags
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

@@ -1,15 +1,19 @@
-variable "vpc_id" {
+variable "alb_name" {
   type        = string
-  description = "VPC ID where the ALB will be deployed"
+  description = "Name of the Application Load Balancer"
 }
 
-variable "public_subnets" {
+variable "subnet_ids" {
   type        = list(string)
-  description = "List of public subnet IDs for ALB"
+  description = "List of subnet IDs to attach the ALB"
 }
 
-variable "certificate_arn" {
-  type        = string
-  description = "ACM certificate ARN for HTTPS listener"
+variable "security_group_ids" {
+  type        = list(string)
+  description = "Security groups to associate with the ALB"
 }
 
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

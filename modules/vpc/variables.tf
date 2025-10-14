@@ -1,18 +1,30 @@
-variable "hub_cidr" {
+variable "vpc_name" {
   type        = string
-  default     = "10.0.0.0/16"
-  description = "CIDR block for the Hub VPC"
+  description = "Name of the VPC"
 }
 
-variable "spoke1_cidr" {
+variable "vpc_cidr" {
   type        = string
-  default     = "10.1.0.0/16"
-  description = "CIDR block for Spoke 1 VPC"
+  description = "CIDR block for the VPC"
 }
 
-variable "spoke2_cidr" {
-  type        = string
-  default     = "10.2.0.0/16"
-  description = "CIDR block for Spoke 2 VPC"
+variable "public_subnets" {
+  type        = list(string)
+  description = "List of public subnet CIDRs"
 }
 
+variable "private_subnets" {
+  type        = list(string)
+  description = "List of private subnet CIDRs"
+}
+
+variable "availability_zones" {
+  type        = list(string)
+  description = "List of AZs for the subnets"
+}
+
+variable "tags" {
+  type        = map(string)
+  description = "Tags to apply to all resources"
+  default     = {}
+}

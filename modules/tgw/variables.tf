@@ -28,3 +28,8 @@ variable "spoke2_subnet_ids" {
   description = "Subnet IDs for Spoke 2 VPC"
 }
 
+variable "tags" {
+  type        = map(string)
+  description = "Tags to apply to TGW resources"
+  default     = {}
+}

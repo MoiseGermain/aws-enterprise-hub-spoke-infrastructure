@@ -1,4 +1,4 @@
-output "waf_acl_arn" {
-  description = "ARN of the WAF Web ACL"
+output "arn" {
   value       = aws_wafv2_web_acl.this.arn
+  description = "The ARN of the WAF"
 }

@@ -1,24 +1,11 @@
-output "hub_vpc_id" {
-  value = aws_vpc.hub.id
+output "vpc_id" {
+  value = aws_vpc.this.id
 }
 
-output "spoke1_vpc_id" {
-  value = aws_vpc.spoke1.id
+output "public_subnet_ids" {
+  value = [for s in aws_subnet.public : s.id]
 }
 
-output "spoke2_vpc_id" {
-  value = aws_vpc.spoke2.id
+output "private_subnet_ids" {
+  value = [for s in aws_subnet.private : s.id]
 }
-
-output "hub_subnet_ids" {
-  value = [aws_subnet.hub_public.id]
-}
-
-output "spoke1_subnet_ids" {
-  value = [aws_subnet.spoke1_private.id]
-}
-
-output "spoke2_subnet_ids" {
-  value = [aws_subnet.spoke2_private.id]
-}
-
