@@ -1,64 +1,94 @@
 # AWS Advanced Networking Infrastructure with Terraform
 
 ## Overview
-This project demonstrates how to design and deploy an **enterprise-grade AWS networking architecture** using Terraform.  
-It implements a **Hub-and-Spoke VPC topology** connected via a **Transit Gateway (TGW)**, secured with **CloudFront and AWS WAF**, and serves traffic through an **Application Load Balancer (ALB)**.
 
-The goal is to showcase **real-world cloud networking patterns** that are used in multi-VPC, secure, and scalable AWS environments.
+This project showcases a **production-grade AWS networking architecture** built entirely with Terraform. It demonstrates how to design and deploy a **hub-and-spoke VPC topology** connected through a **Transit Gateway (TGW)**, secured with **AWS WAF and CloudFront**, and serving traffic via an **Application Load Balancer (ALB)**.  
 
----
-
-## 🏗 Architecture
-
-### Components
-- **Hub VPC**
-  - Acts as the central router for all spoke VPCs.
-  - Connected to a Transit Gateway.
-- **Spoke VPCs**
-  - `app-vpc`: Hosts the Application Load Balancer and app instances.
-  - `db-vpc`: Reserved for backend/database resources.
-- **Transit Gateway (TGW)**
-  - Provides scalable VPC-to-VPC connectivity.
-- **Application Load Balancer (ALB)**
-  - Distributes traffic to app instances in `app-vpc`.
-- **CloudFront Distribution**
-  - Serves as a global CDN with DDoS protection.
-  - Integrated with AWS WAF for Layer 7 security rules.
-- **AWS WAF**
-  - Protects applications against SQL injection, XSS, and bot attacks.
+The solution follows real-world enterprise design patterns to highlight scalable, secure, and highly available networking practices used in production environments.
 
 ---
 
-## 📂 Repository Structure
+## Architecture Diagram
+
+![Architecture Diagram](./Architecture_Diagram.png)
+
+---
+
+## High-Level Architecture
+
+### Core Components
+
+- **Hub VPC**  
+  Acts as the central networking hub and routing layer for all spoke VPCs. Connected to the Transit Gateway for scalable VPC-to-VPC communication.
+
+- **Spoke VPCs**  
+  - **Spoke 1 (App VPC):** Hosts the Application Load Balancer and application workloads.
+  - **Spoke 2 (Database VPC):** Isolated network segment for backend and database resources.
+
+- **Transit Gateway (TGW)**  
+  Provides scalable, centralized connectivity between VPCs while simplifying routing and network management.
+
+- **Application Load Balancer (ALB)**  
+  Distributes incoming application traffic across EC2 instances or container services. Configured with both HTTP to HTTPS redirection and TLS termination.
+
+- **AWS CloudFront**  
+  A global content delivery network (CDN) used as the first entry point for traffic. Provides caching, performance acceleration, and DDoS protection.
+
+- **AWS WAF**  
+  Layer 7 firewall protection against common web attacks such as SQL injection, cross-site scripting (XSS), and bot traffic. Integrated directly with CloudFront.
+
+---
+
+## Repository Structure
+
 aws-advanced-networking-infra/
 ├── main.tf
 ├── variables.tf
 ├── outputs.tf
 ├── provider.tf
+├── terraform.tfvars
+├── Architecture_Diagram.png
 ├── modules/
 │ ├── vpc/
 │ ├── tgw/
 │ ├── alb/
+│ ├── waf/
 │ └── cloudfront/
 └── README.md
 
 
 ---
 
-## 🚀 Deployment
+## Terraform Modules Overview
+
+| Module       | Purpose                                                       |
+|--------------|---------------------------------------------------------------|
+| `vpc/`       | Provisions Hub and Spoke VPCs, subnets, route tables, and IGWs. |
+| `tgw/`       | Creates a Transit Gateway and attaches each VPC.              |
+| `alb/`       | Deploys an Application Load Balancer with security groups and listeners. |
+| `waf/`       | Configures AWS WAFv2 Web ACL for CloudFront or ALB.           |
+| `cloudfront/`| Provisions CloudFront distribution and integrates with WAF.  |
+
+---
+
+## Deployment Instructions
 
 ### Prerequisites
+
 - [Terraform](https://www.terraform.io/downloads.html) v1.5+
-- AWS CLI configured with appropriate credentials
-- An AWS account with permissions for:
+- AWS CLI configured with proper credentials
+- IAM user or role with permissions for:
   - VPC, Transit Gateway
   - EC2, ALB
   - CloudFront, WAF
 
-### Steps
+---
+
+### Steps to Deploy
+
 ```bash
-# Clone repo
-git clone https://github.com/moisegermain/aws-advanced-networking-infra.git
+# Clone the repository
+git clone https://github.com/MoiseGermain/aws-advanced-networking-infra.git
 cd aws-advanced-networking-infra
 
 # Initialize Terraform
@@ -67,31 +97,55 @@ terraform init
 # Validate configuration
 terraform validate
 
-# Deploy resources
+# Review the plan
+terraform plan
+
+# Deploy infrastructure
 terraform apply -auto-approve
-```
-## 📸 Diagram (to be added):
 
-[Insert architecture diagram here showing Hub VPC, Spoke VPCs, TGW, ALB, CloudFront, WAF]
+## Key Design Features
 
-## 🎯 Skills Demonstrated
+Hub-and-Spoke Topology: Centralized networking model that simplifies routing and scales across multiple VPCs.
 
-Infrastructure as Code (IaC): Built with Terraform modules for reusability and scalability.
+Transit Gateway: Eliminates complex peering meshes and enables scalable inter-VPC communication.
 
-Cloud Networking: Implemented hub-and-spoke VPC design with Transit Gateway.
+Global Edge Security: Combines CloudFront CDN with AWS WAF to secure and accelerate traffic globally.
 
-Load Balancing & Security: Configured ALB, CloudFront, and WAF for secure, high-availability workloads.
+Infrastructure as Code: Fully automated deployment using reusable Terraform modules.
 
-Automation & Best Practices: Used Terraform state management, variables, and outputs for maintainability.
+TLS and Security Best Practices: HTTPS enforced at the ALB layer with TLS 1.2+ policies and WAF rules.
 
-## Learning Outcomes
+Real-World Use Cases
 
-Designing hub-and-spoke VPC architectures
+Multi-VPC application deployments with centralized networking
 
-Implementing Transit Gateway routing
+SaaS architectures with isolated tenant environments
 
-Deploying a global entry point with CloudFront
+Hybrid cloud designs connecting on-premises networks via TGW
 
-Securing workloads with AWS WAF
+High-availability web applications requiring global edge distribution
 
-Writing clean, modular Terraform code
+Skills Demonstrated
+
+Infrastructure as Code (IaC): Terraform modules designed for reusability and scalability
+
+Cloud Networking: Implementation of hub-and-spoke architecture with Transit Gateway
+
+Load Balancing and Security: Configured ALB, CloudFront, and WAF to secure and scale workloads
+
+Automation and Best Practices: State management, modular design, and variable-driven deployments
+
+Learning Outcomes
+
+How to design and implement multi-VPC networking using Transit Gateway
+
+Best practices for subnet design, routing, and internet access
+
+How to front web applications with CloudFront and WAF for global security
+
+How to structure Terraform projects with modules for production readiness
+
+License
+
+This project is licensed under the MIT License
+.
